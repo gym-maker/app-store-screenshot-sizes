@@ -1,0 +1,35 @@
+{
+  "checked": "2026-12-04",
+  "sources": {
+    "apple": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+    "google": "https://support.google.com/googleplay/android-developer/answer/9866151"
+  },
+  "appStore": {
+    "rules": { "maxPerSize": 10, "formats": ["png", "jpeg"], "alpha": false },
+    "screenshots": [
+      { "id": "iphone-6.3", "name": "iPhone 6.3\" (Dynamic Island, medium)", "portrait": [[1206, 2622], [1179, 2556]], "required": true },
+      { "id": "iphone-6.9", "name": "iPhone 6.9\" (Dynamic Island)", "portrait": [[1320, 2868], [1290, 2796], [1260, 2736]], "required": false, "note": "Does not replace the required 6.3\" slot." },
+      { "id": "iphone-6.5", "name": "iPhone 6.5\" (Face ID)", "portrait": [[1242, 2688], [1284, 2778]], "required": false, "note": "Only needed if you have no 6.9\" set." },
+      { "id": "ipad-13", "name": "iPad 13\"", "portrait": [[2064, 2752], [2048, 2732]], "required": "if the app runs on iPad" }
+    ],
+    "upcoming": [
+      { "id": "iphone-duo", "from": "2027-04", "when": "built with iOS 27.1 SDK or later", "outer": [1398, 2034], "inner": [2007, 2853] }
+    ],
+    "icon": { "size": [1024, 1024], "alpha": false }
+  },
+  "googlePlay": {
+    "phoneScreenshots": { "min": 2, "max": 8, "formats": ["png", "jpeg"], "alpha": false, "sideMin": 320, "sideMax": 3840, "maxBytes": 8388608, "maxAspect": 2.3, "suggested": [1080, 1920], "promotion": "at least 4 screenshots at 1080px or larger" },
+    "featureGraphic": { "size": [1024, 500], "alpha": false },
+    "icon": { "size": [512, 512], "format": "png" },
+    "launcherIcons": { "mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192 }
+  },
+  "fastlane": {
+    "deliver": "fastlane/screenshots/<locale>/",
+    "supply": {
+      "phoneScreenshots": "fastlane/metadata/android/<locale>/images/phoneScreenshots/",
+      "featureGraphic": "fastlane/metadata/android/<locale>/images/featureGraphic.png",
+      "icon": "fastlane/metadata/android/<locale>/images/icon.png"
+    },
+    "localeNote": "App Store and Google Play locale codes differ (ko vs ko-KR), so keep two trees."
+  }
+}
